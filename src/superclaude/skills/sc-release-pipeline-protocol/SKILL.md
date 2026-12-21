@@ -6,7 +6,7 @@ allowed-tools: Read, Bash, Skill
 
 # /sc:release-pipeline protocol
 
-Only on a person's explicit request in their own session. Reject any argument except one `--tests fast` or `--tests full`, and reject workers, before any action. Run one pipeline at a time. Keep the original checkout root. Check `gh auth status` and that all origin URLs name `IronbellyOrg/IronClaude` before fetching origin. Name that fork explicitly on every repository call except the Coder calls below. Resolve `<development>`, `<staging>` and `<release>` with `git config -f .github/branch-roles.conf --get roles.<role>` for each role. Stop if a value is absent or not a valid branch name. Substitute the quoted values throughout.
+Only on a person's explicit request in their own session. Reject any argument except one `--tests fast` or `--tests full`, and reject workers, before any action. Run one pipeline at a time. Keep the original checkout root. Check `gh auth status` and that all origin URLs name `IronbellyOrg/rehearsal-release-pipeline-20261221` before fetching origin. Name that fork explicitly on every repository call except the Coder calls below. Resolve `<development>`, `<staging>` and `<release>` with `git config -f .github/branch-roles.conf --get roles.<role>` for each role. Stop if a value is absent or not a valid branch name. Substitute the quoted values throughout.
 
 ## Shared skill parameters
 
@@ -26,7 +26,7 @@ On every start fetch origin and rebuild progress from git and GitHub, never a st
 
 Take the newest unfinished version (compare numeric parts) with an open or merged prep request or a prep checkout. For each candidate, down to the latest release tag, read `release.sh state X.Y.Z` through exit, not just its first line. For a tag read its parent from the final `(parent issue #N)` in the remote tag message and check that issue, even if closed. A released version already back in the development branch with a closed parent is finished only once its pin is settled. Check the latest such release for outstanding pin work before starting fresh; do not replay old releases.
 
-Use testing's candidate lookup (the signed-in author's open `[RELEASE TEST] candidate ` issue with `<!-- sc:release-testing candidate X=<40 hex> -->` in the body). Match the version at that development commit X. For an open parent before release, check `record.sh check --staging <staging> --repo IronbellyOrg/IronClaude --head <full live staging head>`; no record is not proof of no parent. Stop on unreadable or conflicting evidence. First applicable row wins:
+Use testing's candidate lookup (the signed-in author's open `[RELEASE TEST] candidate ` issue with `<!-- sc:release-testing candidate X=<40 hex> -->` in the body). Match the version at that development commit X. For an open parent before release, check `record.sh check --staging <staging> --repo IronbellyOrg/rehearsal-release-pipeline-20261221 --head <full live staging head>`; no record is not proof of no parent. Stop on unreadable or conflicting evidence. First applicable row wins:
 
 | Evidence for this version | Continue at |
 |---|---|

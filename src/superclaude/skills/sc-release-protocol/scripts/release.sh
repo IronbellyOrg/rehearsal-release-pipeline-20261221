@@ -34,7 +34,7 @@
 
 set -u -o pipefail
 
-REPO="IronbellyOrg/IronClaude"
+REPO="IronbellyOrg/rehearsal-release-pipeline-20261221"
 FORK_LC="ironbellyorg/ironclaude"
 UPSTREAM_LC="superclaude-org"
 
@@ -732,7 +732,7 @@ checks() {
 # commit pinned to the record commit; no other merge form is typed anywhere in this file, and a
 # refused merge is never retried.
 do_merge() {
-    gh pr merge "$1" --repo IronbellyOrg/IronClaude --merge --match-head-commit "$2" >/dev/null 2>&1 ||
+    gh pr merge "$1" --repo IronbellyOrg/rehearsal-release-pipeline-20261221 --merge --match-head-commit "$2" >/dev/null 2>&1 ||
         fail merge why=merge_refused "pr=$1"
 }
 

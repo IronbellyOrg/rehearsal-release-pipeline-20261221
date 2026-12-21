@@ -36,26 +36,26 @@ See also: memory `feedback_claude_dir_gitignored.md`.
 
 `.dev/tasks/` is always staged (`git add .dev/tasks`): task packages, `progress.md` ledgers and each package's `artifacts/` included. Never gitignore it, never leave it untracked, and never write "never stage" about it in a plan, prompt or memory. Staging is not committing: commit only when asked.
 
-## ABSOLUTE RULE: PR Target = Fork (`IronbellyOrg/IronClaude`), NEVER Upstream
+## ABSOLUTE RULE: PR Target = Fork (`IronbellyOrg/rehearsal-release-pipeline-20261221`), NEVER Upstream
 
 **SuperClaude upstream (`SuperClaude-Org/SuperClaude_Framework`) is never pushed to or interacted with.** No push, fetch or pull from it; no PR, issue, comment, review or reaction there; no remote pointing at it; and no tool call (gh, git or Orca) and no gh or Orca link flag that resolves to it. The fetch and pull ban is the literal reading of "interacted with".
 
-This repository is a **fork**. This clone has only one remote, `origin` = `IronbellyOrg/IronClaude` (the user's private fork). The public parent is `SuperClaude-Org/SuperClaude_Framework`; no remote for it may be added.
+This repository is a **fork**. This clone has only one remote, `origin` = `IronbellyOrg/rehearsal-release-pipeline-20261221` (the user's private fork). The public parent is `SuperClaude-Org/SuperClaude_Framework`; no remote for it may be added.
 
 **NEVER**, under any circumstance:
 
-- Run a bare `gh pr create` without `--repo IronbellyOrg/IronClaude`. The GitHub CLI defaults `gh pr create` to the **parent repo of a fork**, which means PRs silently land on the public upstream — exposing private fork work and misrouting reviews.
+- Run a bare `gh pr create` without `--repo IronbellyOrg/rehearsal-release-pipeline-20261221`. The GitHub CLI defaults `gh pr create` to the **parent repo of a fork**, which means PRs silently land on the public upstream — exposing private fork work and misrouting reviews.
 - Open PRs against `SuperClaude-Org/SuperClaude_Framework`. That target is forbidden.
 - Push to, fetch from or pull from `SuperClaude-Org/SuperClaude_Framework`, under any remote name or URL. `origin` is the only push target.
 - Assume the upstream is the right target because gh's interactive flow suggests it. The interactive flow is the trap.
 
-**Allowed gh forms:** a command that accepts `--repo` passes `--repo IronbellyOrg/IronClaude`; a command that takes the repo as a positional argument (`gh repo view`) names `IronbellyOrg/IronClaude` explicitly; a `gh api` path spells `repos/IronbellyOrg/IronClaude/...`, never the `{owner}/{repo}` placeholder.
+**Allowed gh forms:** a command that accepts `--repo` passes `--repo IronbellyOrg/rehearsal-release-pipeline-20261221`; a command that takes the repo as a positional argument (`gh repo view`) names `IronbellyOrg/rehearsal-release-pipeline-20261221` explicitly; a `gh api` path spells `repos/IronbellyOrg/rehearsal-release-pipeline-20261221/...`, never the `{owner}/{repo}` placeholder.
 
 **Orca:** Orca identified this project as `github:superclaude-org/superclaude_framework` in `orca worktree current --json` on 2026-11-02. Orca derives the project id from the `upstream` field stored in its repo record before it looks at the git remote, and the stored value was the fork's GitHub parent (`SuperClaude-Org/SuperClaude_Framework`) before the 2026-11-26 override and now reads null; `pyproject.toml` and `package.json` are not read. A one-time override on 2026-11-26 set the stored upstream to null. It held through the Orca restart of 2026-11-27: Orca's project record now reads `github:ironbellyorg/ironclaude`, and worktrees created after the override report that id. Each worktree keeps a copy of the project id stored when it was created, so the 25 worktrees that predate the override still report `github:superclaude-org/superclaude_framework` in `orca worktree current --json`; the Orca CLI cannot change that copy, and the fix (an Orca change, or a one-time rewrite with Orca stopped) waits on the owner (issue 780). `--issue`, `--pr` and other Orca link flags are never passed for this repo, and that ban holds until the owner agrees to lift it (a corrected id alone does not lift it).
 
 **Scope:** static references to the upstream repository in documentation and test fixtures (for example the negative fixtures in `tests/pr_submit/test_pre_pr_checks.py`) are not interaction and are out of scope.
 
-**The mandatory way to open a PR:** always use `/sc:pr-submit --monitor 3`. It opens the PR with `gh pr create --repo IronbellyOrg/IronClaude` (it resolves the repo from the `origin` remote, which must be `IronbellyOrg/IronClaude`), then waits for the Augment and Codex reviews (a reviewer that shows no activity on the PR is skipped), fixes the confirmed findings of Medium severity or higher (lower ones are only reported) and failing CI checks, pushes the fixes without asking, and replies to and resolves the review comments it fixed. Run it in Claude Code (it is a slash command, not a shell command):
+**The mandatory way to open a PR:** always use `/sc:pr-submit --monitor 3`. It opens the PR with `gh pr create --repo IronbellyOrg/rehearsal-release-pipeline-20261221` (it resolves the repo from the `origin` remote, which must be `IronbellyOrg/rehearsal-release-pipeline-20261221`), then waits for the Augment and Codex reviews (a reviewer that shows no activity on the PR is skipped), fixes the confirmed findings of Medium severity or higher (lower ones are only reported) and failing CI checks, pushes the fixes without asking, and replies to and resolves the review comments it fixed. Run it in Claude Code (it is a slash command, not a shell command):
 
 ```text
 /sc:pr-submit --monitor 3 --head <branch> --title "..." --body "..."
@@ -64,14 +64,14 @@ This repository is a **fork**. This clone has only one remote, `origin` = `Ironb
 **Fallback only, when `/sc:pr-submit` cannot run:**
 
 ```bash
-gh pr create --repo IronbellyOrg/IronClaude --base integration --head <branch> --title "..." --body "..."
+gh pr create --repo IronbellyOrg/rehearsal-release-pipeline-20261221 --base integration --head <branch> --title "..." --body "..."
 ```
 
 **Pre-PR checks (mandatory):**
 
-1. `git remote get-url origin` must print the `IronbellyOrg/IronClaude` URL, and `gh repo view IronbellyOrg/IronClaude --json nameWithOwner -q .nameWithOwner` must print `IronbellyOrg/IronClaude`. If gh's default repo is wrong, run `gh repo set-default IronbellyOrg/IronClaude`.
+1. `git remote get-url origin` must print the `IronbellyOrg/rehearsal-release-pipeline-20261221` URL, and `gh repo view IronbellyOrg/rehearsal-release-pipeline-20261221 --json nameWithOwner -q .nameWithOwner` must print `IronbellyOrg/rehearsal-release-pipeline-20261221`. If gh's default repo is wrong, run `gh repo set-default IronbellyOrg/rehearsal-release-pipeline-20261221`.
 2. `git fetch origin && git log HEAD..origin/integration` — if the fork's `origin/integration` has commits your branch lacks (this works in a clone that has no local `integration` branch), **rebase the branch onto `origin/integration`** before pushing. The fork has additional commits (e.g., `.claude/` untrack, lint cleanup) that the local clone may not have. Without rebasing, the PR creation will fail with "No commits between integration and <branch>".
-3. After PR creation, **verify the returned URL points at `https://github.com/IronbellyOrg/IronClaude/pull/N`**. If it points at `SuperClaude-Org`, stop, report the URL to the user, and take no action on that PR; the user closes it. This matches `/sc:pr-submit`, which already halts on a misrouted URL.
+3. After PR creation, **verify the returned URL points at `https://github.com/IronbellyOrg/rehearsal-release-pipeline-20261221/pull/N`**. If it points at `SuperClaude-Org`, stop, report the URL to the user, and take no action on that PR; the user closes it. This matches `/sc:pr-submit`, which already halts on a misrouted URL.
 
 **There are no exceptions.**
 
