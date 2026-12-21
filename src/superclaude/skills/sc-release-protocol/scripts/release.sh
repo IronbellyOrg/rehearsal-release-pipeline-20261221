@@ -35,7 +35,7 @@
 set -u -o pipefail
 
 REPO="IronbellyOrg/rehearsal-release-pipeline-20261221"
-FORK_LC="ironbellyorg/ironclaude"
+FORK_LC="ironbellyorg/rehearsal-release-pipeline-20261221"
 UPSTREAM_LC="superclaude-org"
 
 SUB=""
